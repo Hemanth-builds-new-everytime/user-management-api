@@ -1,0 +1,10 @@
+solvealldoubt_db_user
+
+93sb3wDzKT3De94z
+
+mongodb+srv://solvealldoubt_db_user:<db_password>@cluster0.nbzxq7p.mongodb.net/
+
+
+// some extra cmd that i use in project 
+1. npm i dotenv => ye dotenv file ki functionalities node.js me daalne ke liye 
+
