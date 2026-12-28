@@ -4,7 +4,6 @@ const User = require("../models/user.model")
 const createUser = async (req, res) => {
 
     try {
-
         const { name, email } = req.body;
 
         if (!name || !email) {
@@ -54,5 +53,43 @@ const getUsers = async (req, res) => {
     }
 }
 
+// get user by id logic
+const getUserById = async (req, res) => {
+    const userId = req.params.id;
 
-module.exports = { createUser, getUsers };
+    try {
+        const user = await User.findById(userId);
+
+        if(!user) {
+            return res.status(404).json({
+                success: false,
+                message: "User doesn't exist"
+            })
+        } 
+
+        return res.status(200).json({
+            success: true,
+            message: "User fetched successfully!",
+            user: user
+        })
+
+    } catch (err) {
+        console.log(err.name);
+        if(err.name === "CastError") {
+            return res.status(400).json({
+                success: false,
+                message: "Bad Request"
+            })
+        }
+        
+        // internal server error response.
+        return res.status(500).json({
+            success: false,
+            message: "Internal Server Error"
+        })
+    }
+
+
+}
+
+module.exports = { createUser, getUsers, getUserById };

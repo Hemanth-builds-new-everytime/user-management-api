@@ -27,7 +27,6 @@ app.get("/about", (req, res) => {
     res.send("This is my User Management API")
 })
 
-
 const startServer = async () => {
 
     try {
