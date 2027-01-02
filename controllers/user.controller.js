@@ -60,12 +60,12 @@ const getUserById = async (req, res) => {
     try {
         const user = await User.findById(userId);
 
-        if(!user) {
+        if (!user) {
             return res.status(404).json({
                 success: false,
                 message: "User doesn't exist"
             })
-        } 
+        }
 
         return res.status(200).json({
             success: true,
@@ -75,13 +75,13 @@ const getUserById = async (req, res) => {
 
     } catch (err) {
         console.log(err.name);
-        if(err.name === "CastError") {
+        if (err.name === "CastError") {
             return res.status(400).json({
                 success: false,
                 message: "Bad Request"
             })
         }
-        
+
         // internal server error response.
         return res.status(500).json({
             success: false,
@@ -99,25 +99,25 @@ const updateUser = async (req, res) => {
 
     try {
         // Object.keys() obj ki saari keys ka array deta hai 
-        if(Object.keys(updateData) === 0) { 
-        return res.status(400).json({
+        if (Object.keys(updateData) === 0) {
+            return res.status(400).json({
                 success: false,
                 message: "Data is empty"
             })
-        } 
+        }
 
         const user = await User.findByIdAndUpdate(userId, updateData, {
             // new: true, // updated data return krega or agar nhi likhoge to purana wala hi dikhayega
             returnDocument: "after", // ye new: true ka new recommendation hai.
             runValidators: true // Update ke time validation check karo. schema wale part ka hai 
-        });     
+        });
 
-        if(!user) {  
+        if (!user) {
             return res.status(404).json({
                 success: false,
                 message: "User with this id does not exist!"
-            }) 
-        } 
+            })
+        }
 
         return res.status(200).json({
             success: true,
@@ -127,12 +127,12 @@ const updateUser = async (req, res) => {
 
     } catch (err) {
         console.log(err.name);
-        if(err.name === "CastError") {
+        if (err.name === "CastError") {
             return res.status(400).json({
                 success: false,
                 message: "Bad Request"
             })
-        } 
+        }
 
         return res.status(500).json({
             success: false,
@@ -142,4 +142,43 @@ const updateUser = async (req, res) => {
 
 }
 
-module.exports = { createUser, getUsers, getUserById, updateUser };
+// Delete user logic 
+
+const deleteUser = async (req, res) => {
+    const userId = req.params.id;
+
+    try {
+
+        const user = await User.findByIdAndDelete(userId);
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found"
+            })
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "User deleted successfully!",
+            user: user
+        })
+
+    } catch (err) {
+        console.log(err.name);
+        if (err.name === "CastError") {
+            return res.status(400).json({
+                success: false,
+                message: "Bad Request"
+            })
+        }
+
+        return res.status(500).json({
+            success: false,
+            message: "Internal Server Error"
+        })
+    }
+}
+
+
+module.exports = { createUser, getUsers, getUserById, updateUser, deleteUser };
